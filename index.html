@@ -770,79 +770,20 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      width: 94vw;
     }
 
-    .glass-stack {
-      position: relative;
-      display: inline-block;
-    }
-
-    .glass-time-layer {
-      font-family: "Arial Rounded MT Bold", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-      font-size: 23vw;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 0.94;
-      font-variant-numeric: tabular-nums;
-      -webkit-font-feature-settings: "tnum";
-      white-space: nowrap;
-    }
-
-    .glass-date-layer {
-      font-size: 2.7vw;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .glass-date-wrap {
-      margin-top: 2vh;
-    }
-
-    .glass-l-shadow {
-      color: transparent;
-      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.28);
-    }
-
-    .glass-l-fill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      -webkit-background-clip: text;
-      background-clip: text;
-      background-image: linear-gradient(
-        172deg,
-        rgba(255, 255, 255, 0.88) 0%,
-        rgba(255, 255, 255, 0.26) 38%,
-        rgba(255, 255, 255, 0.10) 56%,
-        rgba(255, 255, 255, 0.50) 100%
-      );
-    }
-
-    .glass-l-rim {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.72);
-    }
-
-    .glass-date-wrap .glass-l-rim {
-      -webkit-text-stroke: 0.7px rgba(255, 255, 255, 0.62);
+    .glass-svg {
+      width: 92vw;
+      height: 33vw;
+      display: block;
+      overflow: visible;
     }
 
     @media (orientation: portrait) {
-      .glass-time-layer {
-        font-size: 24vw;
-      }
-      .glass-date-layer {
-        font-size: 4.2vw;
+      .glass-svg {
+        width: 94vw;
+        height: 44vw;
       }
     }
 
@@ -857,28 +798,6 @@
 
     body.red-mode .glass-scrim {
       background: rgba(60, 0, 0, 0.66);
-    }
-
-    body.red-mode .glass-l-shadow {
-      text-shadow: 0 6px 24px rgba(255, 40, 30, 0.22);
-    }
-
-    body.red-mode .glass-l-fill {
-      background-image: linear-gradient(
-        172deg,
-        rgba(255, 59, 48, 0.88) 0%,
-        rgba(255, 59, 48, 0.24) 42%,
-        rgba(255, 59, 48, 0.14) 58%,
-        rgba(255, 59, 48, 0.56) 100%
-      );
-    }
-
-    body.red-mode .glass-l-rim {
-      -webkit-text-stroke: 1.5px rgba(255, 75, 65, 0.72);
-    }
-
-    body.red-mode .glass-date-wrap .glass-l-rim {
-      -webkit-text-stroke: 0.7px rgba(255, 75, 65, 0.62);
     }
   </style>
 </head>
@@ -1002,16 +921,118 @@
         <div class="glass-photo" id="s5-bg-b"></div>
         <div class="glass-scrim"></div>
         <div class="glass-card">
-          <div class="glass-stack">
-            <div class="glass-time-layer glass-l-shadow" id="glass-time-shadow">00:00</div>
-            <div class="glass-time-layer glass-l-fill" id="glass-time-fill">00:00</div>
-            <div class="glass-time-layer glass-l-rim" id="glass-time-rim">00:00</div>
-          </div>
-          <div class="glass-stack glass-date-wrap">
-            <div class="glass-date-layer glass-l-shadow" id="glass-date-shadow">TUESDAY, DECEMBER 1</div>
-            <div class="glass-date-layer glass-l-fill" id="glass-date-fill">TUESDAY, DECEMBER 1</div>
-            <div class="glass-date-layer glass-l-rim" id="glass-date-rim">TUESDAY, DECEMBER 1</div>
-          </div>
+          <svg class="glass-svg" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="aqua-glass-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e3fbff" stop-opacity="0.82" />
+                <stop offset="35%" stop-color="#33d6ff" stop-opacity="0.54" />
+                <stop offset="72%" stop-color="#009ce8" stop-opacity="0.62" />
+                <stop offset="100%" stop-color="#0066cc" stop-opacity="0.78" />
+              </linearGradient>
+
+              <linearGradient id="red-glass-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff9b94" stop-opacity="0.80" />
+                <stop offset="40%" stop-color="#ff3b30" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#9e0e08" stop-opacity="0.76" />
+              </linearGradient>
+
+              <filter id="liquid-gel" x="-15%" y="-25%" width="130%" height="150%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="shadowBlur" />
+                <feOffset in="shadowBlur" dx="0" dy="9" result="shadowOffset" />
+                <feFlood flood-color="#000a1f" flood-opacity="0.72" result="shadowColor" />
+                <feComposite in="shadowColor" in2="shadowOffset" operator="in" result="dropShadow" />
+
+                <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="heightMap" />
+                <feSpecularLighting in="heightMap" surfaceScale="7" specularConstant="1.35" specularExponent="22" lighting-color="#ecfcff" result="specRaw">
+                  <feDistantLight azimuth="225" elevation="52" />
+                </feSpecularLighting>
+                <feComposite in="specRaw" in2="SourceAlpha" operator="in" result="specClipped" />
+
+                <feMorphology in="SourceAlpha" operator="erode" radius="2.2" result="eroded" />
+                <feComposite in="SourceAlpha" in2="eroded" operator="out" result="rimMask" />
+                <feFlood flood-color="#a8f5ff" flood-opacity="0.78" result="rimColor" />
+                <feComposite in="rimColor" in2="rimMask" operator="in" result="rimLight" />
+
+                <feMerge>
+                  <feMergeNode in="dropShadow" />
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="specClipped" />
+                  <feMergeNode in="rimLight" />
+                </feMerge>
+              </filter>
+
+              <filter id="liquid-gel-sm" x="-15%" y="-35%" width="130%" height="170%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="shadowBlur" />
+                <feOffset in="shadowBlur" dx="0" dy="3" result="shadowOffset" />
+                <feFlood flood-color="#000a1f" flood-opacity="0.70" result="shadowColor" />
+                <feComposite in="shadowColor" in2="shadowOffset" operator="in" result="dropShadow" />
+
+                <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="heightMap" />
+                <feSpecularLighting in="heightMap" surfaceScale="3.5" specularConstant="1.2" specularExponent="20" lighting-color="#ecfcff" result="specRaw">
+                  <feDistantLight azimuth="225" elevation="52" />
+                </feSpecularLighting>
+                <feComposite in="specRaw" in2="SourceAlpha" operator="in" result="specClipped" />
+
+                <feMorphology in="SourceAlpha" operator="erode" radius="0.9" result="eroded" />
+                <feComposite in="SourceAlpha" in2="eroded" operator="out" result="rimMask" />
+                <feFlood flood-color="#a8f5ff" flood-opacity="0.72" result="rimColor" />
+                <feComposite in="rimColor" in2="rimMask" operator="in" result="rimLight" />
+
+                <feMerge>
+                  <feMergeNode in="dropShadow" />
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="specClipped" />
+                  <feMergeNode in="rimLight" />
+                </feMerge>
+              </filter>
+
+              <filter id="liquid-gel-red" x="-15%" y="-25%" width="130%" height="150%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="shadowBlur" />
+                <feOffset in="shadowBlur" dx="0" dy="8" result="shadowOffset" />
+                <feFlood flood-color="#1a0000" flood-opacity="0.75" result="shadowColor" />
+                <feComposite in="shadowColor" in2="shadowOffset" operator="in" result="dropShadow" />
+
+                <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="heightMap" />
+                <feSpecularLighting in="heightMap" surfaceScale="6.5" specularConstant="1.2" specularExponent="22" lighting-color="#ffaba6" result="specRaw">
+                  <feDistantLight azimuth="225" elevation="52" />
+                </feSpecularLighting>
+                <feComposite in="specRaw" in2="SourceAlpha" operator="in" result="specClipped" />
+
+                <feMorphology in="SourceAlpha" operator="erode" radius="2.0" result="eroded" />
+                <feComposite in="SourceAlpha" in2="eroded" operator="out" result="rimMask" />
+                <feFlood flood-color="#ff6b63" flood-opacity="0.72" result="rimColor" />
+                <feComposite in="rimColor" in2="rimMask" operator="in" result="rimLight" />
+
+                <feMerge>
+                  <feMergeNode in="dropShadow" />
+                  <feMergeNode in="SourceGraphic" />
+                  <feMergeNode in="specClipped" />
+                  <feMergeNode in="rimLight" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <text id="glass-time"
+              x="450" y="195"
+              text-anchor="middle"
+              font-family='"Arial Rounded MT Bold", -apple-system, sans-serif'
+              font-size="220"
+              font-weight="800"
+              font-style="italic"
+              letter-spacing="-6"
+              fill="url(#aqua-glass-grad)"
+              filter="url(#liquid-gel)">00:00</text>
+
+            <text id="glass-date"
+              x="450" y="275"
+              text-anchor="middle"
+              font-family='"Arial Rounded MT Bold", -apple-system, sans-serif'
+              font-size="34"
+              font-weight="700"
+              letter-spacing="6"
+              fill="url(#aqua-glass-grad)"
+              filter="url(#liquid-gel-sm)">TUESDAY, DECEMBER 1</text>
+          </svg>
         </div>
       </section>
     </div>
@@ -1032,10 +1053,23 @@
         currentIndex = 0;
       }
 
-      var isRed = localStorage.getItem("standby_red_mode") === "1";
-      if (isRed) {
-        document.body.className = "red-mode";
+      var elGlassTime = document.getElementById("glass-time");
+      var elGlassDate = document.getElementById("glass-date");
+
+      function applyRedMode(nextRed) {
+        isRed = nextRed;
+        document.body.className = isRed ? "red-mode" : "";
+        localStorage.setItem("standby_red_mode", isRed ? "1" : "0");
+        if (elGlassTime && elGlassDate) {
+          elGlassTime.setAttribute("fill", isRed ? "url(#red-glass-grad)" : "url(#aqua-glass-grad)");
+          elGlassTime.setAttribute("filter", isRed ? "url(#liquid-gel-red)" : "url(#liquid-gel)");
+          elGlassDate.setAttribute("fill", isRed ? "url(#red-glass-grad)" : "url(#aqua-glass-grad)");
+          elGlassDate.setAttribute("filter", isRed ? "url(#liquid-gel-red)" : "url(#liquid-gel-sm)");
+        }
       }
+
+      var isRed = localStorage.getItem("standby_red_mode") === "1";
+      applyRedMode(isRed);
 
       // Build pagination dots (only shown when > 1 style)
       var dotNodes = [];
@@ -1137,9 +1171,7 @@
 
         // Treat tiny movement as a tap -> toggle Night Mode (Red)
         if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
-          isRed = !isRed;
-          document.body.className = isRed ? "red-mode" : "";
-          localStorage.setItem("standby_red_mode", isRed ? "1" : "0");
+          applyRedMode(!isRed);
           return;
         }
 
@@ -1164,9 +1196,7 @@
       viewport.addEventListener("touchend", function () { lastTouchEnd = Date.now(); }, { passive: true });
       viewport.addEventListener("click", function () {
         if (Date.now() - lastTouchEnd < 400) return;
-        isRed = !isRed;
-        document.body.className = isRed ? "red-mode" : "";
-        localStorage.setItem("standby_red_mode", isRed ? "1" : "0");
+        applyRedMode(!isRed);
       });
 
       document.addEventListener("keydown", function (e) {
@@ -1341,16 +1371,8 @@
         // Style 4 & Style 5 Bottom Date
         var fullDateText = dayFullNames[dow] + ", " + monthNames[mo] + " " + day;
         document.getElementById("wave-date").textContent = fullDateText;
-        for (var gd = 0; gd < glassDateEls.length; gd++) {
-          glassDateEls[gd].textContent = fullDateText;
-        }
+        elGlassDate.textContent = fullDateText;
       }
-
-      var glassDateEls = [
-        document.getElementById("glass-date-shadow"),
-        document.getElementById("glass-date-fill"),
-        document.getElementById("glass-date-rim")
-      ];
 
       // Style 5: Liquid Glass Auto-Rotating Photo Slideshow (30-min interval)
       var photoList = [];
@@ -1424,11 +1446,6 @@
       var elS3Sec = document.getElementById("s3-sec");
 
       var elWaveTime = document.getElementById("wave-time");
-      var glassTimeEls = [
-        document.getElementById("glass-time-shadow"),
-        document.getElementById("glass-time-fill"),
-        document.getElementById("glass-time-rim")
-      ];
 
       function updateClocks() {
         var now = new Date();
@@ -1449,9 +1466,7 @@
 
         // Style 4 & Style 5 Digital
         elWaveTime.textContent = timeStr;
-        for (var gt = 0; gt < glassTimeEls.length; gt++) {
-          glassTimeEls[gt].textContent = timeStr;
-        }
+        elGlassTime.textContent = timeStr;
 
         // Shared analog angles (Style 2 + Style 3)
         var secAngle = (s + ms / 1000) * 6;
