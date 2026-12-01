@@ -1,4 +1,4 @@
-var CACHE_NAME = 'standby-v1796111576';
+var CACHE_NAME = 'standby-v1796111786';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
