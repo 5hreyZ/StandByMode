@@ -364,6 +364,194 @@
       background: #b81d14;
       color: #000000;
     }
+
+    /* =========================================================
+       STYLE 3: Date & Week + Cardinal Analog (Magenta StandBy)
+       ========================================================= */
+    .style-s3 {
+      font-family: "Arial Rounded MT Bold", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    .s3-wrap {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      width: 92vw;
+    }
+
+    .s3-left {
+      width: 41vw;
+      margin-right: 4vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .s3-top-row {
+      font-size: 4.5vw;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .s3-dow {
+      color: #e012ff;
+      margin-right: 0.22em;
+    }
+
+    .s3-mon-short {
+      color: #ffffff;
+    }
+
+    .s3-big-day {
+      font-size: 16.5vw;
+      font-weight: 800;
+      line-height: 0.92;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      margin-top: 0.2vw;
+    }
+
+    .s3-month-full {
+      font-size: 2.3vw;
+      font-weight: 700;
+      color: #e012ff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 1.8vw;
+      margin-bottom: 0.9vw;
+      padding-left: 0.9vw;
+    }
+
+    .s3-week-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .s3-week-table th {
+      font-size: 2.2vw;
+      font-weight: 600;
+      color: #e5e5ea;
+      text-align: center;
+      padding-bottom: 0.8vw;
+    }
+
+    .s3-week-table td {
+      text-align: center;
+    }
+
+    .s3-wday {
+      display: inline-block;
+      width: 4.3vw;
+      height: 4.3vw;
+      line-height: 4.3vw;
+      border-radius: 50%;
+      font-size: 2.5vw;
+      font-weight: 600;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-feature-settings: "tnum";
+    }
+
+    .s3-wday.today {
+      background: #e012ff;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .s3-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s3-analog-svg {
+      width: 40vw;
+      height: 40vw;
+      display: block;
+    }
+
+    @media (orientation: portrait) {
+      .s3-wrap {
+        flex-direction: column;
+      }
+      .s3-left {
+        width: 82vw;
+        margin-right: 0;
+        margin-bottom: 6vw;
+      }
+      .s3-top-row {
+        font-size: 7.5vw;
+      }
+      .s3-big-day {
+        font-size: 25vw;
+      }
+      .s3-month-full {
+        font-size: 4.2vw;
+        margin-top: 3vw;
+        margin-bottom: 1.6vw;
+        padding-left: 1.8vw;
+      }
+      .s3-week-table th {
+        font-size: 3.8vw;
+        padding-bottom: 1.4vw;
+      }
+      .s3-wday {
+        width: 8.2vw;
+        height: 8.2vw;
+        line-height: 8.2vw;
+        font-size: 4.4vw;
+      }
+      .s3-analog-svg {
+        width: 64vw;
+        height: 64vw;
+      }
+    }
+
+    /* Night Mode (Red) for Style 3 */
+    body.red-mode .s3-dow,
+    body.red-mode .s3-month-full {
+      color: #ff3b30;
+    }
+
+    body.red-mode .s3-mon-short,
+    body.red-mode .s3-big-day,
+    body.red-mode .s3-wday {
+      color: #ff3b30;
+    }
+
+    body.red-mode .s3-week-table th {
+      color: #7a1d17;
+    }
+
+    body.red-mode .s3-wday.today {
+      background: #b81d14;
+      color: #000000;
+    }
+
+    body.red-mode .s3-tick-major {
+      stroke: #ff3b30;
+    }
+
+    body.red-mode .s3-tick-minor {
+      stroke: #5e1410;
+    }
+
+    body.red-mode .s3-num,
+    body.red-mode .s3-hand-fill {
+      fill: #ff3b30;
+    }
+
+    body.red-mode .s3-hand-stroke,
+    body.red-mode .s3-sec {
+      stroke: #ff3b30;
+    }
+
+    body.red-mode .s3-sec-dot {
+      fill: #ff3b30;
+    }
   </style>
 </head>
 <body>
@@ -416,6 +604,47 @@
               </thead>
               <tbody id="cal-body"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- STYLE 3: Date & Week + Cardinal Analog -->
+      <section class="slide style-s3" data-name="DateAnalog">
+        <div class="s3-wrap">
+          <div class="s3-left">
+            <div class="s3-top-row">
+              <span class="s3-dow" id="s3-dow">Tue</span><span class="s3-mon-short" id="s3-mon-short">Dec</span>
+            </div>
+            <div class="s3-big-day" id="s3-big-day">1</div>
+            <div class="s3-month-full" id="s3-month-full">DECEMBER</div>
+            <table class="s3-week-table">
+              <thead>
+                <tr>
+                  <th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th>
+                </tr>
+              </thead>
+              <tbody id="s3-week-body"></tbody>
+            </table>
+          </div>
+          <div class="s3-right">
+            <svg class="s3-analog-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+              <g id="s3-ticks"></g>
+              <g id="s3-nums"></g>
+              <g id="s3-hour">
+                <line class="s3-hand-stroke" x1="150" y1="150" x2="150" y2="132" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" />
+                <line class="s3-hand-stroke" x1="150" y1="132" x2="150" y2="82" stroke="#ffffff" stroke-width="10.5" stroke-linecap="round" />
+              </g>
+              <g id="s3-min">
+                <line class="s3-hand-stroke" x1="150" y1="150" x2="150" y2="132" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" />
+                <line class="s3-hand-stroke" x1="150" y1="132" x2="150" y2="32" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+              </g>
+              <circle class="s3-hand-fill" cx="150" cy="150" r="6.5" fill="#ffffff" />
+              <g id="s3-sec">
+                <line class="s3-sec" x1="150" y1="175" x2="150" y2="20" stroke="#e012ff" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <circle class="s3-sec-dot" cx="150" cy="150" r="4.8" fill="#e012ff" />
+              <circle cx="150" cy="150" r="2.0" fill="#000000" />
+            </svg>
           </div>
         </div>
       </section>
@@ -620,21 +849,72 @@
         }
       })();
 
-      // Style 2 Calendar Renderer
+      // Build Style 3 Analog Dial (60 ticks with long hour marks + cardinal numerals 12,3,6,9)
+      (function buildStyle3Dial() {
+        var svgNS = "http://www.w3.org/2000/svg";
+        var ticksGroup = document.getElementById("s3-ticks");
+        var numsGroup = document.getElementById("s3-nums");
+
+        for (var i = 0; i < 60; i++) {
+          var angle = i * 6;
+          var isHour = (i % 5 === 0);
+          var line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", "150");
+          line.setAttribute("y1", "8");
+          line.setAttribute("x2", "150");
+          line.setAttribute("y2", isHour ? "29" : "18");
+          line.setAttribute("stroke", isHour ? "#ffffff" : "#9a9aa0");
+          line.setAttribute("stroke-width", isHour ? "3.2" : "1.8");
+          line.setAttribute("stroke-linecap", "round");
+          line.setAttribute("class", isHour ? "s3-tick-major" : "s3-tick-minor");
+          line.setAttribute("transform", "rotate(" + angle + " 150 150)");
+          ticksGroup.appendChild(line);
+        }
+
+        var cardinals = [12, 3, 6, 9];
+        for (var idx = 0; idx < cardinals.length; idx++) {
+          var n = cardinals[idx];
+          var rad = (n * 30) * Math.PI / 180;
+          var r = 93;
+          var x = 150 + r * Math.sin(rad);
+          var y = 150 - r * Math.cos(rad);
+          var txt = document.createElementNS(svgNS, "text");
+          txt.setAttribute("x", x.toFixed(2));
+          txt.setAttribute("y", y.toFixed(2));
+          txt.setAttribute("dy", "0.35em");
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("fill", "#ffffff");
+          txt.setAttribute("font-size", "34");
+          txt.setAttribute("font-weight", "700");
+          txt.setAttribute("font-family", '"Arial Rounded MT Bold", -apple-system, sans-serif');
+          txt.setAttribute("class", "s3-num");
+          txt.textContent = String(n);
+          numsGroup.appendChild(txt);
+        }
+      })();
+
+      // Shared Date / Calendar Renderers (Style 2 + Style 3)
       var lastCalKey = "";
       var monthNames = [
         "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
         "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
       ];
+      var monthShortNames = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+      ];
+      var dayShortNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
       function renderCalendar(now) {
         var yr = now.getFullYear();
         var mo = now.getMonth();
         var day = now.getDate();
+        var dow = now.getDay();
         var key = yr + "-" + mo + "-" + day;
         if (key === lastCalKey) return;
         lastCalKey = key;
 
+        // Style 2 Full Month
         document.getElementById("cal-month").textContent = monthNames[mo];
 
         var firstWeekday = new Date(yr, mo, 1).getDay();
@@ -661,6 +941,27 @@
           }
           tbody.appendChild(tr);
         }
+
+        // Style 3 Big Date + Current Week Strip
+        document.getElementById("s3-dow").textContent = dayShortNames[dow];
+        document.getElementById("s3-mon-short").textContent = monthShortNames[mo];
+        document.getElementById("s3-big-day").textContent = String(day);
+        document.getElementById("s3-month-full").textContent = monthNames[mo];
+
+        var weekBody = document.getElementById("s3-week-body");
+        weekBody.innerHTML = "";
+        var wtr = document.createElement("tr");
+        for (var w = 0; w < 7; w++) {
+          var wdate = new Date(yr, mo, day - dow + w);
+          var wtd = document.createElement("td");
+          var wspan = document.createElement("span");
+          var isToday = (wdate.getDate() === day && wdate.getMonth() === mo && wdate.getFullYear() === yr);
+          wspan.className = "s3-wday" + (isToday ? " today" : "");
+          wspan.textContent = String(wdate.getDate());
+          wtd.appendChild(wspan);
+          wtr.appendChild(wtd);
+        }
+        weekBody.appendChild(wtr);
       }
 
       // Shared clock update loop
@@ -672,6 +973,10 @@
       var elHourHand = document.getElementById("analog-hour");
       var elMinHand = document.getElementById("analog-min");
       var elSecHand = document.getElementById("analog-sec");
+
+      var elS3Hour = document.getElementById("s3-hour");
+      var elS3Min = document.getElementById("s3-min");
+      var elS3Sec = document.getElementById("s3-sec");
 
       function updateClocks() {
         var now = new Date();
@@ -689,14 +994,22 @@
         elD3.textContent = mStr.charAt(0);
         elD4.textContent = mStr.charAt(1);
 
-        // Style 2: Analog + Calendar
+        // Shared analog angles (Style 2 + Style 3)
         var secAngle = (s + ms / 1000) * 6;
         var minAngle = (m + s / 60) * 6;
         var hourAngle = ((h % 12) + m / 60 + s / 3600) * 30;
 
-        elSecHand.setAttribute("transform", "rotate(" + secAngle.toFixed(2) + " 150 150)");
-        elMinHand.setAttribute("transform", "rotate(" + minAngle.toFixed(2) + " 150 150)");
-        elHourHand.setAttribute("transform", "rotate(" + hourAngle.toFixed(2) + " 150 150)");
+        var secRot = "rotate(" + secAngle.toFixed(2) + " 150 150)";
+        var minRot = "rotate(" + minAngle.toFixed(2) + " 150 150)";
+        var hourRot = "rotate(" + hourAngle.toFixed(2) + " 150 150)";
+
+        elSecHand.setAttribute("transform", secRot);
+        elMinHand.setAttribute("transform", minRot);
+        elHourHand.setAttribute("transform", hourRot);
+
+        elS3Sec.setAttribute("transform", secRot);
+        elS3Min.setAttribute("transform", minRot);
+        elS3Hour.setAttribute("transform", hourRot);
 
         renderCalendar(now);
       }
