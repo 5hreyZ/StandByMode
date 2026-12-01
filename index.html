@@ -721,6 +721,141 @@
     body.red-mode .wave-date {
       color: rgba(255, 59, 48, 0.85);
     }
+
+    /* =========================================================
+       STYLE 5: Liquid Glass over Auto-Rotating Photo Backgrounds
+       ========================================================= */
+    .style-glass {
+      background: linear-gradient(135deg, #10192d 0%, #1d2f4f 45%, #31183b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    .glass-photo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      -webkit-transition: opacity 1.5s ease, -webkit-filter 0.4s ease;
+      transition: opacity 1.5s ease, filter 0.4s ease;
+      z-index: 1;
+    }
+
+    .glass-photo.visible {
+      opacity: 1;
+    }
+
+    .glass-scrim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.36) 100%);
+      z-index: 2;
+      pointer-events: none;
+      -webkit-transition: background 0.4s ease;
+      transition: background 0.4s ease;
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 5;
+      padding: 4.5vh 7vw;
+      border-radius: 36px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0.16) 100%
+      );
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.14),
+        0 24px 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      -webkit-transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-time {
+      font-size: 18vw;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      color: rgba(255, 255, 255, 0.94);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-feature-settings: "tnum";
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.35);
+      -webkit-transition: color 0.35s ease;
+      transition: color 0.35s ease;
+    }
+
+    .glass-date {
+      margin-top: 1.8vh;
+      font-size: 2.5vw;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+      -webkit-transition: color 0.35s ease;
+      transition: color 0.35s ease;
+    }
+
+    @media (orientation: portrait) {
+      .glass-card {
+        padding: 4vh 8vw;
+        border-radius: 30px;
+      }
+      .glass-time {
+        font-size: 20vw;
+      }
+      .glass-date {
+        font-size: 4vw;
+      }
+    }
+
+    /* Night Mode (Red) for Style 5 */
+    body.red-mode .style-glass {
+      background: #000000;
+    }
+
+    body.red-mode .glass-photo.visible {
+      opacity: 0.25;
+    }
+
+    body.red-mode .glass-scrim {
+      background: rgba(65, 0, 0, 0.62);
+    }
+
+    body.red-mode .glass-card {
+      background: linear-gradient(135deg, rgba(120, 12, 12, 0.38) 0%, rgba(45, 5, 5, 0.45) 100%);
+      border-color: rgba(255, 59, 48, 0.38);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 80, 70, 0.28),
+        0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    body.red-mode .glass-time {
+      color: #ff3b30;
+      text-shadow: 0 2px 18px rgba(255, 40, 30, 0.25);
+    }
+
+    body.red-mode .glass-date {
+      color: rgba(255, 59, 48, 0.84);
+    }
   </style>
 </head>
 <body>
@@ -834,6 +969,17 @@
         <div class="wave-foreground">
           <div class="wave-time" id="wave-time">00:00</div>
           <div class="wave-date" id="wave-date">TUESDAY, DECEMBER 1</div>
+        </div>
+      </section>
+
+      <!-- STYLE 5: Liquid Glass over Photo Slideshow -->
+      <section class="slide style-glass" data-name="GlassPhoto">
+        <div class="glass-photo" id="s5-bg-a"></div>
+        <div class="glass-photo" id="s5-bg-b"></div>
+        <div class="glass-scrim"></div>
+        <div class="glass-card">
+          <div class="glass-time" id="glass-time">00:00</div>
+          <div class="glass-date" id="glass-date">TUESDAY, DECEMBER 1</div>
         </div>
       </section>
     </div>
@@ -974,6 +1120,10 @@
           } else {
             goToSlide(currentIndex, true);
           }
+        } else if (isHorizontal === false && currentIndex === 4 && Math.abs(deltaY) > 45) {
+          if (typeof stepPhoto === "function") {
+            stepPhoto(deltaY < 0 ? 1 : -1);
+          }
         }
       }, { passive: true });
 
@@ -992,6 +1142,10 @@
           goToSlide(currentIndex + 1, true);
         } else if (e.key === "ArrowLeft" && currentIndex > 0) {
           goToSlide(currentIndex - 1, true);
+        } else if (currentIndex === 4 && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          if (typeof stepPhoto === "function") {
+            stepPhoto(e.key === "ArrowUp" ? 1 : -1);
+          }
         }
       });
 
@@ -1152,9 +1306,68 @@
         }
         weekBody.appendChild(wtr);
 
-        // Style 4 Bottom Date
-        document.getElementById("wave-date").textContent = dayFullNames[dow] + ", " + monthNames[mo] + " " + day;
+        // Style 4 & Style 5 Bottom Date
+        var fullDateText = dayFullNames[dow] + ", " + monthNames[mo] + " " + day;
+        document.getElementById("wave-date").textContent = fullDateText;
+        document.getElementById("glass-date").textContent = fullDateText;
       }
+
+      // Style 5: Liquid Glass Auto-Rotating Photo Slideshow (30-min interval)
+      var photoList = [];
+      var photoIndex = parseInt(localStorage.getItem("standby_photo_idx") || "0", 10);
+      if (isNaN(photoIndex) || photoIndex < 0) photoIndex = 0;
+      var activeLayerA = true;
+      var photoTimer = null;
+      var PHOTO_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
+
+      var elBgA = document.getElementById("s5-bg-a");
+      var elBgB = document.getElementById("s5-bg-b");
+
+      function showPhoto(idx) {
+        if (!photoList.length) return;
+        photoIndex = ((idx % photoList.length) + photoList.length) % photoList.length;
+        localStorage.setItem("standby_photo_idx", String(photoIndex));
+
+        var src = "./images/" + encodeURIComponent(photoList[photoIndex]);
+        var img = new Image();
+        img.onload = function () {
+          var nextEl = activeLayerA ? elBgB : elBgA;
+          var prevEl = activeLayerA ? elBgA : elBgB;
+          nextEl.style.backgroundImage = 'url("' + src + '")';
+          nextEl.className = "glass-photo visible";
+          prevEl.className = "glass-photo";
+          activeLayerA = !activeLayerA;
+        };
+        img.src = src;
+      }
+
+      function resetPhotoTimer() {
+        if (photoTimer) clearInterval(photoTimer);
+        if (photoList.length > 1) {
+          photoTimer = setInterval(function () {
+            showPhoto(photoIndex + 1);
+          }, PHOTO_INTERVAL_MS);
+        }
+      }
+
+      function stepPhoto(delta) {
+        if (photoList.length <= 1) return;
+        showPhoto(photoIndex + delta);
+        resetPhotoTimer();
+      }
+
+      (function loadPhotoManifest() {
+        fetch("./images/manifest.json")
+          .then(function (res) { return res.ok ? res.json() : []; })
+          .then(function (list) {
+            if (Array.isArray(list) && list.length > 0) {
+              photoList = list;
+              showPhoto(photoIndex);
+              resetPhotoTimer();
+            }
+          })
+          .catch(function () {});
+      })();
 
       // Shared clock update loop
       var elD1 = document.getElementById("f-d1");
@@ -1171,6 +1384,7 @@
       var elS3Sec = document.getElementById("s3-sec");
 
       var elWaveTime = document.getElementById("wave-time");
+      var elGlassTime = document.getElementById("glass-time");
 
       function updateClocks() {
         var now = new Date();
@@ -1181,6 +1395,7 @@
 
         var hStr = (h < 10 ? "0" : "") + h;
         var mStr = (m < 10 ? "0" : "") + m;
+        var timeStr = hStr + ":" + mStr;
 
         // Style 1: Float
         elD1.textContent = hStr.charAt(0);
@@ -1188,8 +1403,9 @@
         elD3.textContent = mStr.charAt(0);
         elD4.textContent = mStr.charAt(1);
 
-        // Style 4: Wave Digital
-        elWaveTime.textContent = hStr + ":" + mStr;
+        // Style 4 & Style 5 Digital
+        elWaveTime.textContent = timeStr;
+        elGlassTime.textContent = timeStr;
 
         // Shared analog angles (Style 2 + Style 3)
         var secAngle = (s + ms / 1000) * 6;
