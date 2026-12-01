@@ -552,6 +552,175 @@
     body.red-mode .s3-sec-dot {
       fill: #ff3b30;
     }
+
+    /* =========================================================
+       STYLE 4: Animated Wave Digital Clock + Bottom Date
+       ========================================================= */
+    .style-wave {
+      background: linear-gradient(180deg, #000000 0%, #02081a 60%, #06183b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    .wave-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68vh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wave-layer {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    @-webkit-keyframes waveDriftLeft {
+      0% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+      100% { -webkit-transform: translate3d(-50%, 0, 0); transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes waveDriftLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @-webkit-keyframes waveDriftRight {
+      0% { -webkit-transform: translate3d(-50%, 0, 0); transform: translate3d(-50%, 0, 0); }
+      100% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+    }
+    @keyframes waveDriftRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .wave-l1 {
+      height: 100%;
+      -webkit-animation: waveDriftLeft 22s linear infinite;
+      animation: waveDriftLeft 22s linear infinite;
+    }
+
+    .wave-l2 {
+      height: 86%;
+      -webkit-animation: waveDriftRight 16s linear infinite;
+      animation: waveDriftRight 16s linear infinite;
+    }
+
+    .wave-l3 {
+      height: 70%;
+      -webkit-animation: waveDriftLeft 11s linear infinite;
+      animation: waveDriftLeft 11s linear infinite;
+    }
+
+    .wave-p1 {
+      fill: rgba(78, 56, 255, 0.24);
+      stroke: rgba(130, 110, 255, 0.42);
+      stroke-width: 1.5;
+      -webkit-transition: fill 0.4s ease, stroke 0.4s ease;
+      transition: fill 0.4s ease, stroke 0.4s ease;
+    }
+
+    .wave-p2 {
+      fill: rgba(15, 118, 255, 0.28);
+      stroke: rgba(70, 175, 255, 0.48);
+      stroke-width: 1.5;
+      -webkit-transition: fill 0.4s ease, stroke 0.4s ease;
+      transition: fill 0.4s ease, stroke 0.4s ease;
+    }
+
+    .wave-p3 {
+      fill: rgba(0, 210, 255, 0.22);
+      stroke: rgba(120, 235, 255, 0.55);
+      stroke-width: 1.5;
+      -webkit-transition: fill 0.4s ease, stroke 0.4s ease;
+      transition: fill 0.4s ease, stroke 0.4s ease;
+    }
+
+    .wave-foreground {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wave-time {
+      font-size: 24vw;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-feature-settings: "tnum";
+      text-shadow: 0 6px 32px rgba(0, 165, 255, 0.35);
+      margin-bottom: 6vh;
+      -webkit-transition: color 0.35s ease, text-shadow 0.35s ease;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .wave-date {
+      position: absolute;
+      bottom: 8.5vh;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 2.6vw;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+      -webkit-transition: color 0.35s ease;
+      transition: color 0.35s ease;
+    }
+
+    @media (orientation: portrait) {
+      .wave-time {
+        font-size: 23vw;
+        margin-bottom: 8vh;
+      }
+      .wave-date {
+        font-size: 4.3vw;
+        bottom: 9vh;
+      }
+    }
+
+    /* Night Mode (Red) for Style 4 */
+    body.red-mode .style-wave {
+      background: #000000;
+    }
+
+    body.red-mode .wave-p1 {
+      fill: rgba(140, 12, 12, 0.25);
+      stroke: rgba(210, 30, 25, 0.35);
+    }
+
+    body.red-mode .wave-p2 {
+      fill: rgba(185, 18, 18, 0.24);
+      stroke: rgba(255, 59, 48, 0.42);
+    }
+
+    body.red-mode .wave-p3 {
+      fill: rgba(230, 35, 30, 0.18);
+      stroke: rgba(255, 75, 65, 0.48);
+    }
+
+    body.red-mode .wave-time {
+      color: #ff3b30;
+      text-shadow: 0 4px 24px rgba(255, 40, 30, 0.28);
+    }
+
+    body.red-mode .wave-date {
+      color: rgba(255, 59, 48, 0.85);
+    }
   </style>
 </head>
 <body>
@@ -646,6 +815,25 @@
               <circle cx="150" cy="150" r="2.0" fill="#000000" />
             </svg>
           </div>
+        </div>
+      </section>
+
+      <!-- STYLE 4: Animated Wave Digital -->
+      <section class="slide style-wave" data-name="Wave">
+        <div class="wave-bg">
+          <svg class="wave-layer wave-l1" viewBox="0 0 1200 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-p1" d="M 0,120 Q 150,35 300,120 T 600,120 T 900,120 T 1200,120 L 1200,320 L 0,320 Z" />
+          </svg>
+          <svg class="wave-layer wave-l2" viewBox="0 0 1200 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-p2" d="M 0,155 Q 75,85 150,155 T 300,155 T 450,155 T 600,155 T 750,155 T 900,155 T 1050,155 T 1200,155 L 1200,320 L 0,320 Z" />
+          </svg>
+          <svg class="wave-layer wave-l3" viewBox="0 0 1200 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-p3" d="M 0,190 Q 150,260 300,190 T 600,190 T 900,190 T 1200,190 L 1200,320 L 0,320 Z" />
+          </svg>
+        </div>
+        <div class="wave-foreground">
+          <div class="wave-time" id="wave-time">00:00</div>
+          <div class="wave-date" id="wave-date">TUESDAY, DECEMBER 1</div>
         </div>
       </section>
     </div>
@@ -904,6 +1092,7 @@
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
       ];
       var dayShortNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var dayFullNames = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
 
       function renderCalendar(now) {
         var yr = now.getFullYear();
@@ -962,6 +1151,9 @@
           wtr.appendChild(wtd);
         }
         weekBody.appendChild(wtr);
+
+        // Style 4 Bottom Date
+        document.getElementById("wave-date").textContent = dayFullNames[dow] + ", " + monthNames[mo] + " " + day;
       }
 
       // Shared clock update loop
@@ -978,6 +1170,8 @@
       var elS3Min = document.getElementById("s3-min");
       var elS3Sec = document.getElementById("s3-sec");
 
+      var elWaveTime = document.getElementById("wave-time");
+
       function updateClocks() {
         var now = new Date();
         var h = now.getHours();
@@ -993,6 +1187,9 @@
         elD2.textContent = hStr.charAt(1);
         elD3.textContent = mStr.charAt(0);
         elD4.textContent = mStr.charAt(1);
+
+        // Style 4: Wave Digital
+        elWaveTime.textContent = hStr + ":" + mStr;
 
         // Shared analog angles (Style 2 + Style 3)
         var secAngle = (s + ms / 1000) * 6;
